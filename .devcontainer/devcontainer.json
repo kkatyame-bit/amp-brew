@@ -1,0 +1,14 @@
+{
+  "name": "amp-brew",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "forwardPorts": [
+    8115
+  ],
+  "postCreateCommand": "python -m pip install -r requirements.txt",
+  "portsAttributes": {
+    "8115": {
+      "label": "Зёрна",
+      "onAutoForward": "notify"
+    }
+  }
+}

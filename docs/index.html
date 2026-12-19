@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Зёрна · Заказ кофе</title>
+  <meta name="description" content="Заказ кофе. Приложение с открытым разбором кода, API, интеграций и базы данных.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="source.js"></script>
+  <script defer src="base.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell"><main id="workspace" aria-live="polite">Загрузка…</main>
+    <footer><span id="mode"></span><button data-do="inspect">Разобрать приложение · outbox · webhook · SSE</button></footer>
+  </div>
+  <dialog id="sheet" aria-label="Подробности"><div id="inside"></div></dialog>
+  <dialog id="manual" aria-label="Код и API"><div id="manual-content"></div></dialog>
+  <div id="note" role="status"></div>
+</body>
+</html>
