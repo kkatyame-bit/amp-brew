@@ -112,7 +112,7 @@
   function display(top=true){
     const body=[overview,comparison,walkthrough,walkthrough,laboratory,databases,errors][section]();
     dialog.innerHTML=`<div class="st-head"><div class="st-name">${icon('book',22)} ${appName}<span> / ${esc(d.domain)}</span></div>
-      <div>${control('exchange','Обмен')}<button type="button" data-study="close" aria-label="Закрыть раздел">${icon('close')}</button></div></div>
+      <div><button type="button" data-map="open">Потоки</button>${control('exchange','Обмен')}<button type="button" data-study="close" aria-label="Закрыть раздел">${icon('close')}</button></div></div>
       <nav>${sections.map((s,i)=>control('tab:'+i,s,i===section)).join('')}</nav>
       <div class="st-main">${body}</div>`;
     if(!dialog.open)dialog.showModal();

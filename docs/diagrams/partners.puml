@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor transparent
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #182945
+skinparam Shadowing false
+skinparam RoundCorner 23
+skinparam rectangleBorderColor #BAC8DF
+skinparam RectangleBorderThickness 1.5
+skinparam ArrowColor #8191AC
+skinparam ArrowFontColor #435877
+skinparam ArrowFontSize 13
+skinparam ArrowThickness 1.6
+skinparam ranksep 44
+skinparam nodesep 42
+skinparam Padding 9
+skinparam RectangleTextAlignment center
+skinparam wrapWidth 250
+hide stereotype
+rectangle "<color:#2352AC><size:14><&person>  КЛИЕНТ</size></color>\n<size:18><b>Покупатель</b></size>" as Buyer #E8F0FF
+rectangle "<color:#6442C8><size:14><&cart>  МАГАЗИН</size></color>\n<size:18><b>Оборот</b></size>" as Store #EEEAFE
+rectangle "<color:#0A756C><size:14><&credit-card>  ЭКВАЙРИНГ</size></color>\n<size:18><b>Клён Банк</b></size>" as Bank #DEF6F2
+rectangle "<color:#0A756C><size:14><&box>  СКЛАД</size></color>\n<size:18><b>Полка</b></size>" as Stock #DEF6F2
+rectangle "<color:#0A756C><size:14><&map-marker>  ДОСТАВКА</size></color>\n<size:18><b>Километр</b></size>" as Carrier #DEF6F2
+rectangle "<color:#955800><size:14><&bar-chart>  АНАЛИТИКА</size></color>\n<size:18><b>Свод</b></size>" as Books #FFF1CF
+Buyer <--> Store : Заказ
+Store <--> Bank : Платёж
+Store <--> Stock : Резерв
+Store <--> Carrier : Отправка
+Store --> Books : CSV
+@enduml

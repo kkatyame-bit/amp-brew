@@ -35,7 +35,7 @@ const icons={
 const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 const btn=(action,text,cls='',attrs='')=>`<button type="button" class="${cls}" data-do="${esc(action)}" ${attrs}>${text}</button>`;
 const jump=(a,t,c='')=>btn(a,t+icon('right'),c||'primary');
-const intro=(mark,tag,buttons='')=>`<header><div class="brand">${icon(mark,27)}Зёрна</div><span class="byline">${tag}</span><div class="actions">${buttons}<button class="study-open" type="button" data-study="start">${icon('book',16)}Архитектура</button>${btn('inspect',icon('code')+'Код и API','inspect')}</div></header>`;
+const intro=(mark,tag,buttons='')=>`<header><div class="brand">${icon(mark,27)}Зёрна</div><span class="byline">${tag}</span><div class="actions">${buttons}<button class="flow-open" type="button" data-map="open">${icon('box',16)}Потоки</button><button class="study-open" type="button" data-study="start">${icon('book',16)}Архитектура</button>${btn('inspect',icon('code')+'Код и API','inspect')}</div></header>`;
 const panel=(title,body)=>{el('inside').innerHTML=`<div class="sheet-top"><h2>${title}</h2>${btn('exit',icon('close'),'round','aria-label="Закрыть"')}</div>${body}`;if(!el('sheet').open)el('sheet').showModal();el('sheet').scrollTop=0};
 let noteTimer;
 function notice(message){

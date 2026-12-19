@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor transparent
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #182945
+skinparam Shadowing false
+skinparam RoundCorner 23
+skinparam rectangleBorderColor #BAC8DF
+skinparam RectangleBorderThickness 1.5
+skinparam ArrowColor #8191AC
+skinparam ArrowFontColor #435877
+skinparam ArrowFontSize 13
+skinparam ArrowThickness 1.6
+skinparam ranksep 44
+skinparam nodesep 42
+skinparam Padding 9
+skinparam RectangleTextAlignment center
+skinparam wrapWidth 250
+hide stereotype
+rectangle "<color:#2352AC><size:14><&grid-four-up>  БИЛЕТЫ</size></color>\n<size:18><b>Партер</b></size>" as Seat #E8F0FF
+rectangle "<color:#2352AC><size:14><&musical-note>  ВИНИЛ</size></color>\n<size:18><b>Оборот</b></size>" as Vinyl #E8F0FF
+rectangle "<color:#2352AC><size:14><&map-marker>  ДОСТАВКА</size></color>\n<size:18><b>Километр</b></size>" as Ship #E8F0FF
+rectangle "<color:#2352AC><size:14><&basket>  КОФЕ</size></color>\n<size:18><b>Зёрна</b></size>" as Cafe #E8F0FF
+rectangle "<color:#6442C8><size:14><&data-transfer-download>  ИМПОРТ CSV</size></color>\n<size:18><b>Свод</b></size>" as Import #EEEAFE
+rectangle "<color:#955800><size:14><&bar-chart>  ПРОДАЖИ</size></color>\n<size:18><b>Витрина</b></size>" as Fact #FFF1CF
+Seat --> Import : tickets.csv
+Vinyl --> Import : vinyl.csv
+Ship --> Import : shipping.csv
+Cafe --> Import : coffee.csv
+Import --> Fact : Агрегация
+@enduml
