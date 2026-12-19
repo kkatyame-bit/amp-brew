@@ -8,3 +8,17 @@ CREATE TABLE IF NOT EXISTS outbox(id INTEGER PRIMARY KEY REFERENCES orders(id), 
  attempts INTEGER NOT NULL DEFAULT 0, retry_at INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS awaiting ON outbox(sent,retry_at);
 CREATE TABLE IF NOT EXISTS kitchen(event_id INTEGER PRIMARY KEY REFERENCES orders(id), received TEXT DEFAULT CURRENT_TIMESTAMP);
+
+CREATE TABLE IF NOT EXISTS change_log(
+    seq INTEGER PRIMARY KEY,
+    action TEXT NOT NULL,
+    entity TEXT NOT NULL,
+    value INTEGER NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TRIGGER IF NOT EXISTS audit_orders
+AFTER INSERT ON orders
+BEGIN
+    INSERT INTO change_log(action,entity,value)
+    VALUES('заказ',NEW.id,NEW.amount);
+END;

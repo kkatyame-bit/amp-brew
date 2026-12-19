@@ -66,6 +66,20 @@ async def unavailable(request: Request, exc: sqlite3.OperationalError):
                         headers={"Retry-After": "2"})
 
 
+@app.get("/api/insights")
+def insights():
+    """Только чтение. В аудит не включаются секреты, заголовки и тела запросов."""
+    from lab import AUDIT
+    with tx() as db:
+        return rows(db, AUDIT)
+
+
+@app.get("/api/lab")
+def lab():
+    from lab import experiment
+    return experiment()
+
+
 @app.get("/api/health")
 def health():
     with tx() as db:

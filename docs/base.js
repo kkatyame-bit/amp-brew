@@ -35,7 +35,7 @@ const icons={
 const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 const btn=(action,text,cls='',attrs='')=>`<button type="button" class="${cls}" data-do="${esc(action)}" ${attrs}>${text}</button>`;
 const jump=(a,t,c='')=>btn(a,t+icon('right'),c||'primary');
-const intro=(mark,tag,buttons='')=>`<header><div class="brand">${icon(mark,27)}Зёрна</div><span class="byline">${tag}</span><div class="actions">${buttons}${btn('inspect',icon('code')+'Код и API','inspect')}</div></header>`;
+const intro=(mark,tag,buttons='')=>`<header><div class="brand">${icon(mark,27)}Зёрна</div><span class="byline">${tag}</span><div class="actions">${buttons}<button class="study-open" type="button" data-study="start">${icon('book',16)}Архитектура</button>${btn('inspect',icon('code')+'Код и API','inspect')}</div></header>`;
 const panel=(title,body)=>{el('inside').innerHTML=`<div class="sheet-top"><h2>${title}</h2>${btn('exit',icon('close'),'round','aria-label="Закрыть"')}</div>${body}`;if(!el('sheet').open)el('sheet').showModal();el('sheet').scrollTop=0};
 let noteTimer;
 function notice(message){
@@ -103,7 +103,7 @@ function inspect(part='events',arg='0'){
 python run.py</pre><p>Откройте http://127.0.0.1:8115/ и /api/docs на этом же порту. Команда python check.py запускает проверку на временной базе.</p><h3>Docker</h3><pre>docker compose up --build</pre><p>Это учебный стенд для одного рабочего пространства. Используйте демонстрационные данные. Все ограничения и образцы запросов приведены в README.</p>`;
   el('manual-content').innerHTML=`<div class="sheet-top"><h2>${icon('code',24)} Зёрна</h2>${btn('exitManual',icon('close'),'round','aria-label="Закрыть справку"')}</div>
   <div class="mode">${live?'Сервер подключён':'Демо в браузере'} · outbox · webhook · SSE</div>
-  <nav>${Object.entries(title).map(([k,t])=>btn('tab:'+k,t,part===k?'is-active':'')).join('')}</nav><div class="guide">${page}</div>
+  <nav><button type="button" data-study="start">Архитектура</button>${Object.entries(title).map(([k,t])=>btn('tab:'+k,t,part===k?'is-active':'')).join('')}</nav><div class="guide">${page}</div>
   <div class="bottom">${btn('bundle',icon('down')+'Скачать ZIP','primary')}<a href="${repoUrl}" target="_blank" rel="noreferrer">GitHub ${icon('right')}</a></div>`;
   const nav=el('manual-content').querySelector('nav');
   nav.scrollLeft=Math.max(0,nav.querySelector('.is-active').offsetLeft-nav.clientWidth/2);

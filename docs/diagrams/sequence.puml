@@ -1,0 +1,40 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #20304A
+skinparam ArrowColor #58679B
+skinparam ArrowFontColor #35456B
+skinparam componentBackgroundColor #EDEEFF
+skinparam componentBorderColor #7064DA
+skinparam packageBackgroundColor #F9FAFE
+skinparam packageBorderColor #A5ADD1
+skinparam databaseBackgroundColor #FFF0CE
+skinparam databaseBorderColor #BC8942
+skinparam participantBackgroundColor #EFEDFF
+skinparam participantBorderColor #7064DA
+skinparam SequenceLifeLineBorderColor #B3B7CE
+skinparam sequenceGroupBorderColor #9EABCA
+skinparam sequenceGroupBackgroundColor #F0F2FC
+participant "Касса" as U
+participant "Заказы" as C
+database "SQLite" as B
+participant "Relay" as R
+participant "Кухня" as K
+U -> C : POST /api/orders
+C -> B : заказ и outbox · COMMIT
+C --> U : 201 · в очереди
+R -> B : выбрать неотправленные
+R -> K : POST /hooks/kitchen
+alt подпись верна
+ K -> B : INSERT kitchen · уникальный event_id
+ K --> R : 200
+ R -> B : sent = 1
+ C --> U : SSE · у бариста
+else потеря ответа или отказ
+ R -> B : увеличить attempts · назначить retry_at
+ R -> K : повтор того же события
+end
+@enduml

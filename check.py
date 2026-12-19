@@ -33,7 +33,34 @@ def verify(c, db):
     assert c.post("/api/orders/1/finish").status_code==200
     with c.stream("GET","/api/stream") as r:
         assert "Выдан" in next(r.iter_lines())
+    history = c.get("/api/insights").json()
+    assert history and "value" in history[0]
+    assert len(c.get("/api/lab").json()) == 10
+    assert c.get("/api/insights").json() == history
     assert not db.execute("PRAGMA foreign_key_check").fetchall()
+
+
+def verify_boundaries(client):
+    """Три отрицательных примера после основного сценария на временной базе."""
+    import json
+    here = Path(__file__).parent
+    probes = json.loads((here / "guide.json").read_text(encoding="utf-8"))["study"]["probes"]
+    before = client.get("/api/insights").json()
+    snapshots = []
+    for case in probes:
+        reply = client.post(case["route"], json=case["request"])
+        assert reply.status_code == case["status"], (case, reply.text)
+        assert case["expected"] in reply.text, reply.text
+        assert reply.headers["X-Request-ID"]
+        assert reply.headers["Cache-Control"] == "no-store"
+        assert client.get("/api/insights").json() == before
+        snapshots.append({"body": reply.json(), "contentType": reply.headers["content-type"]})
+    path = here / "examples.json"
+    if "--record-examples" in sys.argv:
+        path.write_bytes((json.dumps(snapshots, ensure_ascii=False, indent=2) + "\n").encode())
+    else:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        assert saved == snapshots, "Проверьте изменения контракта перед обновлением примеров"
 
 
 def check():
@@ -58,6 +85,7 @@ def check():
                 db = sqlite3.connect(database)
                 try:
                     verify(c, db)
+                    verify_boundaries(c)
                 finally:
                     db.close()
         finally:

@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #20304A
+skinparam ArrowColor #58679B
+skinparam ArrowFontColor #35456B
+skinparam componentBackgroundColor #EDEEFF
+skinparam componentBorderColor #7064DA
+skinparam packageBackgroundColor #F9FAFE
+skinparam packageBorderColor #A5ADD1
+skinparam databaseBackgroundColor #FFF0CE
+skinparam databaseBorderColor #BC8942
+skinparam participantBackgroundColor #EFEDFF
+skinparam participantBorderColor #7064DA
+skinparam SequenceLifeLineBorderColor #B3B7CE
+skinparam sequenceGroupBorderColor #9EABCA
+skinparam sequenceGroupBackgroundColor #F0F2FC
+[Касса] as UI
+package "Кофейня · один процесс" {
+ [Обработчик заказа] as C
+ [Отправитель relay] as W
+ [Webhook кухни] as K #E8F7EA
+ [Поток статусов] as S
+}
+database "SQLite\norders · outbox · kitchen" as D
+UI --> C : POST
+C --> D : одна транзакция
+W --> D : читать outbox
+W --> K : HTTP · подпись
+K --> D : event_id
+S --> D : снимок заказов
+S --> UI : SSE
+@enduml

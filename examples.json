@@ -1,0 +1,21 @@
+[
+  {
+    "body": {
+      "detail": "Проверьте поле body.qty",
+      "reason": "greater_than_equal"
+    },
+    "contentType": "application/json"
+  },
+  {
+    "body": {
+      "detail": "Позиция не найдена"
+    },
+    "contentType": "application/json"
+  },
+  {
+    "body": {
+      "detail": "Ключ уже использован"
+    },
+    "contentType": "application/json"
+  }
+]
